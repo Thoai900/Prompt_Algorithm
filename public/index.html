@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Algorithm — Mô hình lai Thuật toán × AI</title>
+    <meta
+      name="description"
+      content="Công cụ tạo prompt thông minh: thuật toán dựng cấu trúc trước, AI tinh chỉnh sau."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo-mark">◇</span>
+        <span class="logo-text">Prompt<strong>Algorithm</strong></span>
+      </div>
+      <div class="ai-status" id="aiStatus" title="Trạng thái pha AI">
+        <span class="dot" id="aiDot"></span>
+        <span id="aiStatusText">Đang kiểm tra…</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Mô hình lai · Hybrid Engine</p>
+        <h1>Thuật toán dựng khung.<br /><span class="grad">AI mài sắc.</span></h1>
+        <p class="lede">
+          Nhập một ý tưởng thô. <b>Pha 1 — Thuật toán</b> tất định sẽ phân tích,
+          chấm điểm và dựng một prompt có cấu trúc ngay trên trình duyệt. Sau đó
+          <b>Pha 2 — AI (Claude)</b> tinh chỉnh để đạt chất lượng cao nhất.
+        </p>
+      </section>
+
+      <!-- Ô nhập liệu -->
+      <section class="card input-card">
+        <label for="ideaInput" class="card-title">Ý tưởng của bạn</label>
+        <textarea
+          id="ideaInput"
+          rows="4"
+          placeholder="Ví dụ: viết email mời họp cho khách hàng doanh nghiệp, ngắn gọn, chuyên nghiệp…"
+        ></textarea>
+        <div class="actions">
+          <div class="examples">
+            <span>Thử nhanh:</span>
+            <button class="chip" data-example="Viết hàm Python kiểm tra số nguyên tố, có chú thích và xử lý lỗi đầu vào">Lập trình</button>
+            <button class="chip" data-example="Viết caption Instagram quảng cáo quán cà phê mới, giọng thân thiện, có emoji">Viết content</button>
+            <button class="chip" data-example="Phân tích ưu nhược điểm của làm việc từ xa cho công ty công nghệ vừa và nhỏ">Phân tích</button>
+          </div>
+          <button id="runBtn" class="btn-primary">
+            <span>Chạy mô hình lai</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Dòng chảy 2 pha -->
+      <section class="pipeline" id="pipeline" hidden>
+        <!-- PHA 1 -->
+        <article class="card phase-card" id="phase1">
+          <div class="phase-head">
+            <span class="phase-badge algo">01</span>
+            <div>
+              <h2>Pha Thuật toán</h2>
+              <p class="phase-sub">Tất định · chạy trên trình duyệt · 0ms độ trễ mạng</p>
+            </div>
+          </div>
+
+          <div class="steps" id="steps"></div>
+
+          <div class="quality">
+            <div class="quality-head">
+              <span>Điểm chất lượng đầu vào</span>
+              <span class="quality-score" id="qScore">—</span>
+            </div>
+            <div class="quality-bars" id="qBars"></div>
+            <ul class="suggestions" id="suggestions"></ul>
+          </div>
+
+          <div class="output-block">
+            <div class="output-head">
+              <span>Prompt do thuật toán dựng</span>
+              <button class="btn-ghost" data-copy="algoOut">Sao chép</button>
+            </div>
+            <pre class="output" id="algoOut"></pre>
+          </div>
+        </article>
+
+        <!-- Mũi tên nối -->
+        <div class="connector" aria-hidden="true">
+          <span class="connector-line"></span>
+          <span class="connector-label">chuyển sang AI</span>
+          <span class="connector-line"></span>
+        </div>
+
+        <!-- PHA 2 -->
+        <article class="card phase-card" id="phase2">
+          <div class="phase-head">
+            <span class="phase-badge ai">02</span>
+            <div>
+              <h2>Pha AI — Claude</h2>
+              <p class="phase-sub" id="aiSub">Tinh chỉnh prompt có cấu trúc</p>
+            </div>
+          </div>
+
+          <div class="output-block">
+            <div class="output-head">
+              <span>Prompt sau khi AI tinh chỉnh</span>
+              <button class="btn-ghost" data-copy="aiOut">Sao chép</button>
+            </div>
+            <pre class="output ai-output" id="aiOut">
+<span class="placeholder">Kết quả AI sẽ xuất hiện ở đây…</span></pre>
+          </div>
+          <p class="usage" id="aiUsage"></p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Mô hình lai: <strong>thuật toán trước</strong>, <strong>AI sau</strong>.
+        Pha AI dùng Claude qua API của Anthropic.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
